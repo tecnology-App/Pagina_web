@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>TecnologyApp — Video Promo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; font-family: 'Space Grotesk', system-ui, sans-serif; background: #05070F; color: #fff; -webkit-font-smoothing: antialiased; }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="animations.jsx"></script>
+<script type="text/babel" src="components/Logo.jsx"></script>
+<script type="text/babel">
+// ═══════════════════════════════════════════════════════════════════
+// TecnologyApp — 20s brand promo video, 1920×1080
+// Arc: tension (complexity) → solution (rocket launch) → services → CTA
+// ═══════════════════════════════════════════════════════════════════
+const NAVY = '#0E1B5C';
+const SKY = '#38B8F7';
+const BG = '#05070F';
+const BG2 = '#0A0E1F';
+
+// ── Scene 1: "Se siente complicado" — chaotic docs swirling (0-4s)
+function Scene1() {
+  const { localTime, progress } = useSprite();
+  const docs = [
+    { x: 300, y: 200, r: -15, d: 0 },
+    { x: 1500, y: 180, r: 20, d: 0.2 },
+    { x: 200, y: 700, r: 10, d: 0.4 },
+    { x: 1550, y: 720, r: -25, d: 0.15 },
+    { x: 800, y: 160, r: 5, d: 0.3 },
+    { x: 1100, y: 720, r: -8, d: 0.5 },
+    { x: 450, y: 450, r: 30, d: 0.25 },
+    { x: 1350, y: 480, r: -20, d: 0.35 },
+  ];
+  const zoom = interpolate(localTime, [0, 4], [1, 1.15], { easing: Easing.easeInQuad });
+  return (
+    <div style={{ position: 'absolute', inset: 0, transform: `scale(${zoom})`, transformOrigin: 'center' }}>
+      {docs.map((d, i) => {
+        const t = clamp((localTime - d.d) / 1.2, 0, 1);
+        const opa = localTime > 3.3 ? interpolate(localTime, [3.3, 4], [1, 0]) : interpolate(t, [0, 1], [0, 0.7]);
+        const float = Math.sin((localTime + i) * 1.5) * 8;
+        return (
+          <div key={i} style={{
+            position: 'absolute', left: d.x, top: d.y + float,
+            width: 200, height: 260,
+            background: 'rgba(255,255,255,0.04)',
+            border: `1px solid rgba(255,255,255,0.10)`,
+            borderRadius: 6,
+            transform: `rotate(${d.r}deg) scale(${interpolate(t, [0, 1], [0.6, 1])})`,
+            opacity: opa,
+            padding: 18,
+            fontFamily: "'JetBrains Mono', monospace",
+            fontSize: 9,
+            color: 'rgba(255,255,255,0.4)',
+            lineHeight: 1.7,
+          }}>
+            <div style={{ height: 6, background: 'rgba(255,255,255,0.15)', width: '70%', marginBottom: 8 }} />
+            <div style={{ height: 4, background: 'rgba(255,255,255,0.08)', width: '90%', marginBottom: 4 }} />
+            <div style={{ height: 4, background: 'rgba(255,255,255,0.08)', width: '60%', marginBottom: 4 }} />
+            <div style={{ height: 4, background: 'rgba(255,255,255,0.08)', width: '80%', marginBottom: 16 }} />
+            <div style={{ height: 30, background: 'rgba(255,255,255,0.04)', borderRadius: 3, marginBottom: 8 }} />
+            <div style={{ height: 4, background: 'rgba(255,255,255,0.06)', width: '50%' }} />
+          </div>
+        );
+      })}
+      {/* Center tension text */}
+      <Sprite start={0.6} end={3.8}>
+        <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
+          <TextSprite text="¿Tu operación depende de planillas," x={960} y={440} size={54} color="#fff" align="center" font="'Space Grotesk', sans-serif" weight={500} letterSpacing="-0.02em" />
+          <TextSprite text="encuestas, GPS, datos en campo…?" x={960} y={520} size={54} color="#fff" align="center" font="'Space Grotesk', sans-serif" weight={500} letterSpacing="-0.02em" />
+        </div>
+      </Sprite>
+    </div>
+  );
+}
+
+// ── Scene 2: Rocket launches from cloud (4-9s)
+function Scene2() {
+  const { localTime } = useSprite();
+  // Camera zooms in on logo
+  const zoom = interpolate(localTime, [0, 2, 5], [0.4, 1.1, 1.3], { easing: Easing.easeInOutCubic });
+  // Rocket launch: gentle wiggle then blast off
+  const ry = localTime < 2 ? 0 : interpolate(localTime, [2, 5], [0, -900], { easing: Easing.easeInCubic });
+  const rx = localTime < 2 ? 0 : interpolate(localTime, [2, 5], [0, 400], { easing: Easing.easeInCubic });
+  const rScale = localTime < 2 ? 1 : interpolate(localTime, [2, 5], [1, 0.3], { easing: Easing.easeInQuad });
+  const rOpacity = localTime < 4 ? 1 : interpolate(localTime, [4, 4.8], [1, 0]);
+  const wiggle = localTime < 2 ? Math.sin(localTime * 20) * 3 : 0;
+
+  // Cloud fades slightly on launch
+  const cloudOpa = interpolate(localTime, [0, 0.6], [0, 1]);
+
+  return (
+    <div style={{ position: 'absolute', inset: 0 }}>
+      {/* Star field */}
+      <div style={{ position: 'absolute', inset: 0 }}>
+        {Array.from({ length: 60 }).map((_, i) => {
+          const sx = (i * 137) % 1920;
+          const sy = (i * 211) % 1080;
+          const twinkle = 0.3 + 0.7 * Math.abs(Math.sin(localTime * 2 + i));
+          return <div key={i} style={{ position: 'absolute', left: sx, top: sy, width: 2, height: 2, background: '#fff', borderRadius: '50%', opacity: twinkle * 0.5 }} />;
+        })}
+      </div>
+
+      {/* Grid */}
+      <div aria-hidden style={{ position: 'absolute', inset: 0, backgroundImage: `linear-gradient(rgba(56,184,247,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(56,184,247,0.08) 1px, transparent 1px)`, backgroundSize: '80px 80px', maskImage: 'radial-gradient(ellipse at 50% 70%, black 0%, transparent 70%)' }} />
+
+      {/* Glow under rocket */}
+      <div style={{ position: 'absolute', left: 960, top: 720, width: 800, height: 400, transform: 'translate(-50%, -50%)', background: `radial-gradient(circle, ${SKY}55, transparent 60%)`, filter: 'blur(40px)', opacity: interpolate(localTime, [0, 1.5, 5], [0, 1, 0.3]) }} />
+
+      {/* Stage composition — cloud with rocket */}
+      <div style={{ position: 'absolute', left: '50%', top: '55%', transform: `translate(-50%, -50%) scale(${zoom})`, transformOrigin: 'center' }}>
+        <div style={{ position: 'relative', width: 600, height: 480 }}>
+          {/* Cloud */}
+          <div style={{ position: 'absolute', inset: 0, opacity: cloudOpa }}>
+            <svg width="600" height="480" viewBox="0 0 200 160" fill="none" style={{ overflow: 'visible' }}>
+              <path d="M30 115 Q18 115 18 100 Q18 88 30 85 Q32 65 55 65 Q62 50 80 50 Q100 48 108 65 Q130 62 138 80 Q170 80 170 100 Q170 115 155 115 Z"
+                    stroke={SKY} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" fill="none"
+                    style={{ filter: `drop-shadow(0 0 8px ${SKY})` }}/>
+              {/* Trails fade in with rocket */}
+              <path d="M55 110 L95 70" stroke={SKY} strokeWidth="2" strokeLinecap="round" opacity={localTime > 1.8 && localTime < 4 ? 1 : 0} />
+              <path d="M68 115 L100 80" stroke={SKY} strokeWidth="1.5" strokeLinecap="round" opacity={localTime > 2 && localTime < 4 ? 0.7 : 0} />
+            </svg>
+          </div>
+
+          {/* Rocket (positioned over cloud, animated) */}
+          <div style={{
+            position: 'absolute',
+            left: 285 + rx, top: 60 + ry + wiggle,
+            transform: `rotate(40deg) scale(${rScale})`,
+            opacity: rOpacity,
+            transformOrigin: 'center',
+          }}>
+            <svg width="120" height="180" viewBox="-30 -10 60 90" style={{ overflow: 'visible' }}>
+              <path d="M-14 48 L-22 62 L-8 58 Z" fill={NAVY}/>
+              <path d="M14 48 L22 62 L8 58 Z" fill={NAVY}/>
+              <path d="M0 0 Q-12 10 -12 30 L-12 55 L12 55 L12 30 Q12 10 0 0 Z" fill={NAVY}/>
+              <circle cx="0" cy="22" r="6" fill="#fff"/>
+              <circle cx="0" cy="22" r="6" stroke={NAVY} strokeWidth="2" fill="none"/>
+              {/* Thruster flame */}
+              <path d="M-8 55 L0 72 L8 55 Z" fill={NAVY}/>
+              {localTime > 1.8 && (
+                <>
+                  <path d="M-6 55 L0 85 L6 55 Z" fill={SKY} opacity={0.8 + Math.sin(localTime * 30) * 0.2} />
+                  <path d="M-4 55 L0 95 L4 55 Z" fill="#fff" opacity={0.6 + Math.sin(localTime * 40) * 0.4} />
+                </>
+              )}
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      {/* Caption */}
+      <Sprite start={0.2} end={2}>
+        <TextSprite text="La solución despega." x={960} y={880} size={48} color="rgba(255,255,255,0.75)" align="center" font="'Space Grotesk', sans-serif" weight={400} />
+      </Sprite>
+    </div>
+  );
+}
+
+// ── Scene 3: Services grid materializes (9-14s)
+const SERVICES = [
+  { k: '01', t: 'Planillas', d: 'Integrado con CCSS, INS, Hacienda', ic: 'payroll' },
+  { k: '02', t: 'Vencimientos', d: 'Alertas automáticas', ic: 'alert' },
+  { k: '03', t: 'Supervisión GPS', d: 'Equipo de campo en tiempo real', ic: 'gps' },
+  { k: '04', t: 'Encuestas', d: 'Crea encuestas en segundos', ic: 'survey' },
+  { k: '05', t: 'Recolección', d: 'Apps offline con GPS', ic: 'offline' },
+  { k: '06', t: 'Dashboards', d: 'KPIs en tiempo real', ic: 'chart' },
+];
+
+function ServiceIcon({ type, size = 32 }) {
+  const s = { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: SKY, strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' };
+  if (type === 'payroll') return <svg {...s}><rect x="3" y="6" width="18" height="13" rx="2" /><path d="M3 10h18M8 15h3" /></svg>;
+  if (type === 'alert') return <svg {...s}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>;
+  if (type === 'gps') return <svg {...s}><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z" /><circle cx="12" cy="10" r="3" /></svg>;
+  if (type === 'survey') return <svg {...s}><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M8 8h8M8 12h8M8 16h5" /></svg>;
+  if (type === 'offline') return <svg {...s}><path d="M12 2v8M8 6l4-4 4 4M4 13l8 7 8-7" /></svg>;
+  if (type === 'chart') return <svg {...s}><path d="M3 21V3M3 21h18M7 16V9M12 16v-5M17 16V7" /></svg>;
+  return null;
+}
+
+function Scene3() {
+  const { localTime } = useSprite();
+  // Small camera drift
+  const zoom = interpolate(localTime, [0, 5], [1, 1.04], { easing: Easing.easeInOutSine });
+  return (
+    <div style={{ position: 'absolute', inset: 0, transform: `scale(${zoom})`, transformOrigin: 'center' }}>
+      {/* Grid bg */}
+      <div aria-hidden style={{ position: 'absolute', inset: 0, backgroundImage: `linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)`, backgroundSize: '60px 60px' }} />
+      <div aria-hidden style={{ position: 'absolute', left: '50%', top: '60%', transform: 'translate(-50%, -50%)', width: 900, height: 700, background: `radial-gradient(circle, ${SKY}15, transparent 65%)`, filter: 'blur(40px)' }} />
+
+      {/* Eyebrow */}
+      <Sprite start={0} end={4.8}>
+        <div style={{ position: 'absolute', top: 110, left: 0, right: 0, textAlign: 'center' }}>
+          <TextSprite text="LO QUE HACEMOS" x={960} y={0} size={20} color={SKY} align="center" font="'JetBrains Mono', monospace" weight={500} letterSpacing="0.2em" />
+        </div>
+      </Sprite>
+      <Sprite start={0.2} end={4.8}>
+        <TextSprite text="Software que tu equipo de verdad usa." x={960} y={180} size={68} color="#fff" align="center" font="'Space Grotesk', sans-serif" weight={500} letterSpacing="-0.03em" />
+      </Sprite>
+
+      {/* Cards grid */}
+      <div style={{ position: 'absolute', left: '50%', top: 330, transform: 'translateX(-50%)', display: 'grid', gridTemplateColumns: 'repeat(3, 380px)', gap: 20 }}>
+        {SERVICES.map((s, i) => {
+          const delay = 0.8 + i * 0.15;
+          const t = clamp((localTime - delay) / 0.6, 0, 1);
+          const eased = Easing.easeOutCubic(t);
+          const exitT = localTime > 4.4 ? clamp((localTime - 4.4) / 0.5, 0, 1) : 0;
+          return (
+            <div key={i} style={{
+              width: 380, height: 170,
+              background: 'rgba(255,255,255,0.03)',
+              border: `1px solid rgba(56,184,247,${0.1 + t * 0.15})`,
+              borderRadius: 6,
+              padding: 28,
+              opacity: eased * (1 - exitT),
+              transform: `translateY(${(1 - eased) * 30 + exitT * -20}px)`,
+            }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }}>
+                <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: SKY, letterSpacing: '0.2em' }}>/{s.k}</div>
+                <ServiceIcon type={s.ic} size={28} />
+              </div>
+              <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 28, fontWeight: 500, color: '#fff', letterSpacing: '-0.02em', marginBottom: 6 }}>{s.t}</div>
+              <div style={{ fontSize: 15, color: 'rgba(255,255,255,0.55)' }}>{s.d}</div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// ── Scene 4: Logo lockup + CTA (14-20s)
+function Scene4() {
+  const { localTime } = useSprite();
+  const scale = interpolate(localTime, [0, 1.2], [0.8, 1], { easing: Easing.easeOutBack });
+  const pulse = 1 + Math.sin(localTime * 2) * 0.015;
+  return (
+    <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+      {/* Deep glow */}
+      <div aria-hidden style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)', width: 1200, height: 1200, background: `radial-gradient(circle, ${SKY}20, transparent 55%)`, filter: 'blur(60px)', opacity: interpolate(localTime, [0, 1.5], [0, 1]) }} />
+
+      {/* Orbital rings */}
+      {[1, 2, 3].map(i => {
+        const ringT = clamp((localTime - 0.3 - i * 0.1) / 1, 0, 1);
+        return <div key={i} style={{
+          position: 'absolute', left: '50%', top: '48%',
+          width: (260 + i * 120), height: (260 + i * 120),
+          borderRadius: '50%', border: `1px ${i === 2 ? 'dashed' : 'solid'} rgba(56,184,247,${0.2 * ringT})`,
+          transform: `translate(-50%, -50%) rotate(${localTime * (20 + i * 8)}deg)`,
+        }} />;
+      })}
+
+      {/* Logo */}
+      <div style={{ transform: `scale(${scale * pulse})`, opacity: interpolate(localTime, [0, 0.8], [0, 1]), position: 'relative', marginBottom: 24, marginTop: -60 }}>
+        <Wordmark size={80} navy="#fff" sky={SKY} onDark />
+      </div>
+
+      {/* Tagline */}
+      <Sprite start={1.5} end={5.8}>
+        <TextSprite text="Tecnología que impulsa tu negocio." x={960} y={640} size={44} color="rgba(255,255,255,0.85)" align="center" font="'Space Grotesk', sans-serif" weight={400} letterSpacing="-0.02em" />
+      </Sprite>
+
+      {/* Contact strip */}
+      <Sprite start={2.5} end={5.8}>
+        <div style={{ position: 'absolute', left: '50%', top: 780, transform: 'translateX(-50%)', display: 'flex', gap: 48, fontFamily: "'JetBrains Mono', monospace", fontSize: 18, letterSpacing: '0.1em', color: 'rgba(255,255,255,0.7)' }}>
+          <span>info.administrador@tecnology-app.com</span>
+          <span style={{ color: SKY }}>·</span>
+          <span>+506 7286 5728</span>
+        </div>
+      </Sprite>
+
+      {/* Scanline */}
+      <div style={{ position: 'absolute', left: 0, right: 0, top: interpolate(localTime, [0, 5.8], [0, 1080]), height: 1, background: `linear-gradient(90deg, transparent, ${SKY}, transparent)`, opacity: 0.5 }} />
+    </div>
+  );
+}
+
+// ── Timestamp label (for commenting)
+function TimestampLabel() {
+  const { time } = useTimeline();
+  const secs = Math.floor(time);
+  React.useEffect(() => {
+    const root = document.querySelector('[data-video-root]');
+    if (root) root.setAttribute('data-screen-label', `Video · t=${secs}s`);
+  }, [secs]);
+  return null;
+}
+
+function VideoRoot() {
+  return (
+    <div data-video-root data-screen-label="Video · t=0s">
+      <Stage width={1920} height={1080} duration={20} background={BG} loop>
+        <TimestampLabel />
+        {/* SCENE 1 — 0 to 4s */}
+        <Sprite start={0} end={4}><Scene1 /></Sprite>
+        {/* SCENE 2 — 4 to 9s */}
+        <Sprite start={4} end={9}><Scene2 /></Sprite>
+        {/* SCENE 3 — 9 to 14s */}
+        <Sprite start={9} end={14}><Scene3 /></Sprite>
+        {/* SCENE 4 — 14 to 20s */}
+        <Sprite start={14} end={20}><Scene4 /></Sprite>
+
+        {/* Watermark */}
+        <div style={{ position: 'absolute', bottom: 40, left: 60, fontFamily: "'JetBrains Mono', monospace", fontSize: 14, color: 'rgba(255,255,255,0.35)', letterSpacing: '0.15em' }}>
+          ● TECNOLOGYAPP · 2026
+        </div>
+      </Stage>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<VideoRoot />);
+</script>
+</body>
+</html>

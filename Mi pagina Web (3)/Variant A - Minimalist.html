@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>TecnologyApp — Minimalista</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { background: #FBFBFD; color: #0B1438; transition: background 0.3s, color 0.3s; }
+  button { font-family: inherit; }
+
+  /* Responsive grids */
+  .tapA-services-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; }
+  .tapA-services-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; }
+  .tapA-split { display: grid; grid-template-columns: 1fr 2fr; gap: 80px; }
+  .tapA-split-even { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+  .tapA-hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; align-items: center; }
+  .tapA-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .tapA-process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .tapA-footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; }
+  .tapA-h1 { font-size: clamp(40px, 8vw, 96px); }
+  .tapA-h2 { font-size: clamp(32px, 5vw, 64px); }
+
+  @media (max-width: 960px) {
+    .tapA-services-grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .tapA-split, .tapA-split-even, .tapA-hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .tapA-process-grid { grid-template-columns: 1fr; gap: 24px; }
+    .tapA-footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  }
+  @media (max-width: 640px) {
+    .tapA-services-grid-3, .tapA-services-grid-2 { grid-template-columns: 1fr; }
+    .tapA-stats { grid-template-columns: 1fr; gap: 20px; }
+    .tapA-footer-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 1100px) {
+    .tapA-emprende-hero { grid-template-columns: 1fr !important; gap: 56px !important; }
+    .tapA-emprende-features { grid-template-columns: repeat(2, 1fr) !important; }
+    .tapA-emprende-plans { grid-template-columns: repeat(3, 1fr) !important; }
+  }
+  @media (max-width: 640px) {
+    .tapA-emprende-features { grid-template-columns: 1fr !important; }
+    .tapA-emprende-plans { grid-template-columns: 1fr !important; }
+  }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="components/Logo.jsx"></script>
+<script type="text/babel" src="components/content.jsx"></script>
+<script type="text/babel" src="components/variantA/shell.jsx"></script>
+<script type="text/babel" src="components/variantA/emprende.jsx"></script>
+<script type="text/babel" src="components/variantA/home.jsx"></script>
+<script type="text/babel" src="components/variantA/pages.jsx"></script>
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+function App() {
+  const [page, setPage] = useState(() => localStorage.getItem('tapA_page') || 'home');
+  const [lang, setLang] = useState(() => localStorage.getItem('tapA_lang') || 'es');
+  const [dark, setDark] = useState(() => localStorage.getItem('tapA_dark') === '1');
+
+  useEffect(() => { localStorage.setItem('tapA_page', page); window.scrollTo(0, 0); }, [page]);
+  useEffect(() => { localStorage.setItem('tapA_lang', lang); document.documentElement.lang = lang; }, [lang]);
+  useEffect(() => { localStorage.setItem('tapA_dark', dark ? '1' : '0'); }, [dark]);
+
+  const t = dark ? themeA.dark : themeA.light;
+  const c = TAP_CONTENT[lang];
+
+  useEffect(() => {
+    document.body.style.background = t.bg;
+    document.body.style.color = t.text;
+  }, [t]);
+
+  return (
+    <div style={{ background: t.bg, color: t.text, minHeight: '100vh' }} data-screen-label={`Variant A · ${page}`}>
+      <Nav page={page} setPage={setPage} lang={lang} setLang={setLang} dark={dark} setDark={setDark} t={t} c={c} />
+      <main>
+        {page === 'home' && <HomeA setPage={setPage} t={t} c={c} lang={lang} />}
+        {page === 'services' && <ServicesA setPage={setPage} t={t} c={c} />}
+        {page === 'about' && <AboutA setPage={setPage} t={t} c={c} />}
+        {page === 'contact' && <ContactA t={t} c={c} />}
+      </main>
+      <FooterA t={t} c={c} setPage={setPage} lang={lang} />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

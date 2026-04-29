@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>TecnologyApp — Entregables</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; font-family: 'Inter', system-ui, sans-serif; background: #05070F; color: #E8EEFB; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 80px 40px 120px; }
+  .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; color: #38B8F7; text-transform: uppercase; margin-bottom: 24px; display: inline-flex; align-items: center; gap: 12px; }
+  .eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #38B8F7; box-shadow: 0 0 12px #38B8F7; }
+  h1 { font-family: 'Space Grotesk', sans-serif; font-size: 72px; font-weight: 500; letter-spacing: -0.04em; line-height: 1.02; margin: 0 0 20px; text-wrap: balance; }
+  h1 .accent { background: linear-gradient(90deg, #38B8F7, #E8EEFB); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-style: italic; font-weight: 400; }
+  .lead { color: #8892B8; font-size: 19px; line-height: 1.55; max-width: 640px; margin: 0 0 64px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .card { background: rgba(255,255,255,0.03); border: 1px solid rgba(56,184,247,0.15); border-radius: 8px; padding: 40px; transition: all 0.25s; position: relative; overflow: hidden; display: block; }
+  .card:hover { border-color: rgba(56,184,247,0.4); transform: translateY(-2px); }
+  .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, #38B8F7, transparent); opacity: 0; transition: opacity 0.25s; }
+  .card:hover::before { opacity: 1; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+  .card-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: #38B8F7; }
+  .card-arrow { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(56,184,247,0.3); display: flex; align-items: center; justify-content: center; color: #8892B8; transition: all 0.25s; }
+  .card:hover .card-arrow { transform: rotate(-45deg); color: #38B8F7; border-color: #38B8F7; }
+  .card-title { font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 500; letter-spacing: -0.02em; margin: 0 0 12px; line-height: 1.15; }
+  .card-desc { font-size: 15px; line-height: 1.6; color: #8892B8; margin: 0 0 28px; text-wrap: pretty; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 4px 10px; background: rgba(56,184,247,0.08); color: #38B8F7; border-radius: 3px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .full { grid-column: 1 / -1; }
+  .wordmark { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 48px; }
+  .wordmark-text { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.02em; }
+  .wordmark-text .light { color: #38B8F7; }
+  .section-divider { margin: 72px 0 32px; display: flex; align-items: center; gap: 20px; }
+  .section-divider-line { flex: 1; height: 1px; background: rgba(56,184,247,0.15); }
+  .section-divider-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #565F80; text-transform: uppercase; }
+  .foot { margin-top: 80px; padding-top: 32px; border-top: 1px solid rgba(56,184,247,0.1); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #565F80; display: flex; justify-content: space-between; }
+  .note { background: rgba(56,184,247,0.06); border: 1px solid rgba(56,184,247,0.15); border-radius: 8px; padding: 24px 32px; margin-bottom: 48px; font-size: 14px; color: #B4BCD4; line-height: 1.6; }
+  .note strong { color: #38B8F7; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.08em; font-weight: 500; text-transform: uppercase; font-size: 11px; display: block; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="wordmark">
+    <svg width="56" height="45" viewBox="0 0 200 160" fill="none">
+      <path d="M30 115 Q18 115 18 100 Q18 88 30 85 Q32 65 55 65 Q62 50 80 50 Q100 48 108 65 Q130 62 138 80 Q170 80 170 100 Q170 115 155 115 Z"
+            stroke="#38B8F7" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+      <path d="M55 110 L95 70" stroke="#38B8F7" stroke-width="3" stroke-linecap="round"/>
+      <path d="M68 115 L100 80" stroke="#38B8F7" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+      <g transform="translate(95 20) rotate(40)">
+        <path d="M-14 48 L-22 62 L-8 58 Z" fill="#fff"/>
+        <path d="M14 48 L22 62 L8 58 Z" fill="#fff"/>
+        <path d="M0 0 Q-12 10 -12 30 L-12 55 L12 55 L12 30 Q12 10 0 0 Z" fill="#fff"/>
+        <circle cx="0" cy="22" r="6" fill="#05070F"/>
+        <circle cx="0" cy="22" r="6" stroke="#fff" stroke-width="2" fill="none"/>
+        <path d="M-8 55 L0 72 L8 55 Z" fill="#fff"/>
+      </g>
+    </svg>
+    <span class="wordmark-text">Tecnology<span class="light">App</span></span>
+  </div>
+
+  <div class="eyebrow">Entregables · v1</div>
+  <h1>Tu marca, tu sitio,<br/><span class="accent">tu cohete despegando.</span></h1>
+  <p class="lead">Tres piezas listas para revisar: dos direcciones visuales del sitio web (ambas multi-página, bilingües ES/EN, claro/oscuro) y un video promocional de 20 segundos con el logo animado.</p>
+
+  <div class="note">
+    <strong>Nota sobre el logo</strong>
+    Mantuve "Tecnology" tal como está en tus archivos y en tu dominio (tecnology-app.com) — asumí que es intencional, parte de tu marca registrada. Si prefieres cambiarlo a "Technology", avísame y lo actualizo en segundos. El cohete y la nube los reconstruí en SVG vectorial para poder animarlos por partes.
+  </div>
+
+  <div class="section-divider">
+    <span class="section-divider-label">/01</span>
+    <span class="section-divider-line"></span>
+    <span class="section-divider-label">SITIO WEB</span>
+  </div>
+
+  <div class="grid">
+    <a class="card" href="Variant A - Minimalist.html">
+      <div class="card-head">
+        <span class="card-num">VARIANTE A</span>
+        <span class="card-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </div>
+      <h3 class="card-title">Minimalista corporativo</h3>
+      <p class="card-desc">Hero claro, mucho espacio en blanco, tipografía Space Grotesk. Transmite confianza y seriedad. Tono profesional para decisores corporativos.</p>
+      <div class="tags"><span class="tag">Claro</span><span class="tag">ES / EN</span><span class="tag">Multi-página</span><span class="tag">Toggle tema</span></div>
+    </a>
+
+    <a class="card" href="Variant B - Dark Tech.html">
+      <div class="card-head">
+        <span class="card-num">VARIANTE B</span>
+        <span class="card-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </div>
+      <h3 class="card-title">Tech oscuro</h3>
+      <p class="card-desc">Hero oscuro con grid tech, glow azul y cohete en órbita. Estética moderna y diferenciada. Tono innovador para mostrar capacidad técnica.</p>
+      <div class="tags"><span class="tag">Oscuro</span><span class="tag">ES / EN</span><span class="tag">Multi-página</span><span class="tag">Toggle tema</span></div>
+    </a>
+  </div>
+
+  <div class="section-divider">
+    <span class="section-divider-label">/02</span>
+    <span class="section-divider-line"></span>
+    <span class="section-divider-label">VIDEO PROMOCIONAL</span>
+  </div>
+
+  <div class="grid">
+    <a class="card full" href="Promo Video.html" style="display:grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;">
+      <div>
+        <div class="card-head">
+          <span class="card-num">20 SEGUNDOS · 1920×1080</span>
+          <span class="card-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </div>
+        <h3 class="card-title">Video de marca</h3>
+        <p class="card-desc">Secuencia narrativa: el caos operativo → el cohete despega de la nube (tu logo cobra vida) → los servicios aparecen → cierre con contacto. Ideal para redes sociales, presentaciones y tu propia página web.</p>
+        <div class="tags"><span class="tag">16:9</span><span class="tag">Loop</span><span class="tag">Scrubber</span></div>
+      </div>
+      <div style="background: linear-gradient(135deg, #0A0E1F, #05070F); border-radius: 8px; border: 1px solid rgba(56,184,247,0.2); aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+        <div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(56,184,247,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(56,184,247,0.08) 1px, transparent 1px); background-size: 30px 30px;"></div>
+        <div style="width: 56px; height: 56px; border-radius: 50%; background: #38B8F7; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 40px rgba(56,184,247,0.5); position: relative;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#05070F"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="foot">
+    <span>TECNOLOGYAPP · 2026</span>
+    <span>info.administrador@tecnology-app.com · +506 7286 5728</span>
+  </div>
+</div>
+</body>
+</html>
